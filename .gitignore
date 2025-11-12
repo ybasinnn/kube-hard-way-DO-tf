@@ -1,0 +1,4 @@
+vars.tfvars
+.terraform/*
+.terraform.*
+terraform.tfstate*
