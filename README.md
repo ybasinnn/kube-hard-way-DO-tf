@@ -7,7 +7,7 @@ This repository contains Terraform configuration files to quickly provision the 
 
 This setup creates 4 Droplets:
 
-- **jump-box** #Jumphost
+- **jump-box**: jumphost
 - **server**: Control plane node
 - **node-1, node-0***: Worker nodes
 
@@ -48,20 +48,24 @@ terraform apply -var-file="variables.tfvars"  # Type 'yes' to confirm
 
 After provisioning, retrieve the Droplet IP addresses:
 
-```bash
+```hcl
 terraform output
 ```
 
 Outputs include:
-- `controller_public_ips`
-- `worker_public_ips`
+```hcl
+jump_box = "XXX.XXX.XXX.XXX"
+node-0 = "XXX.XXX.XXX.XXX"
+node-1 = "XXX.XXX.XXX.XXX"
+server = "XXX.XXX.XXX.XXX"
+```
 
 ## ⚠️ Cleanup
 
 To destroy resources and avoid billing:
 
 ```bash
-terraform destroy  # Type 'yes' to confirm
+terraform destroy -var-file="variables.tfvars  # Type 'yes' to confirm
 ```
 
 **Disclaimer**: This configuration is for educational purposes only with the Kubernetes The Hard Way tutorial. Do not use for production workloads.
